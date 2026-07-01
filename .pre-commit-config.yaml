@@ -1,0 +1,52 @@
+# Pre-commit hooks enforcing code quality -- notably that everything stays
+# well documented (module + function docstrings) and cleanly formatted.
+#
+# One-time setup:
+#     pip install pre-commit
+#     pre-commit install          # run automatically on every `git commit`
+# Run manually against everything:
+#     pre-commit run --all-files
+#
+# Everything is configured inline here (in YAML) so there's no separate
+# pyproject.toml / ruff.toml needed.
+
+repos:
+  # --- Ruff: linting + formatting, including docstring rules (pydocstyle "D") ---
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        name: ruff (lint + demand docstrings)
+        args:
+          - --fix
+          - --select=E,F,W,I,D,UP,B   # E/W/F=errors, I=imports, D=docstrings, UP=modernize, B=bugs
+          # We enforce that docstrings/comments EXIST (D1xx), but drop the purely
+          # cosmetic docstring rules (blank-line/period/quote placement) and the
+          # config-first module layout (E402) which is an intentional design here.
+          - --ignore=D203,D205,D209,D212,D213,D400,D401,D415,E402,E501
+      - id: ruff-format
+        name: ruff (format)
+
+  # --- Interrogate: fail if docstring coverage drops below the threshold ---
+  - repo: https://github.com/econchick/interrogate
+    rev: 1.7.0
+    hooks:
+      - id: interrogate
+        name: interrogate (docstring coverage >= 95%)
+        args:
+          - --fail-under=95
+          - --ignore-init-method
+          - --ignore-nested-functions
+          - -vv
+
+  # --- Housekeeping ---
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        name: block large files (guards against committing renders/logs)
+        args: [--maxkb=5120]

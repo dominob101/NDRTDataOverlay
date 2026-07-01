@@ -1,0 +1,11 @@
+# NDRTDataOverlay dependencies (pure pip -- no conda, no system installs).
+#
+#   pip install -r requirements.txt
+#   python3 ndrt_overlay.py
+#
+# imageio-ffmpeg ships a prebuilt ffmpeg binary, so the ProRes 4444 (alpha)
+# mux works out of the box on macOS and Windows with no separate ffmpeg install.
+numpy>=1.24
+pandas>=2.0
+pillow>=10.0
+imageio-ffmpeg>=0.4.9

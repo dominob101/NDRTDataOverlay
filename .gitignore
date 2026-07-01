@@ -1,0 +1,27 @@
+# --- Flight data (large; keep out of git) ---
+output.csv
+*.csv
+
+# --- Render outputs ---
+# Default output folder (used if the script is ever run in-repo)
+ndrt_overlay/
+frames/
+preview/
+*.mov
+*.mp4
+*.png
+*.jpg
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
